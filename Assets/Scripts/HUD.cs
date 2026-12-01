@@ -1,16 +1,27 @@
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine.UI;
 
 public class HUD : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+    [SerializeField] private Slider healthbar;
+
+    private void SetupHealthbar(GameObject player)
     {
         
     }
-
-    // Update is called once per frame
-    void Update()
+   
+    private void OnEnable()
     {
-        
+        GameController.OnPlayerSpawned += SetupHealthbar;
+        PlayerHealth.OnPlayerTakeDamage += UpdateHealthbar;
+    }
+
+    private void OnDisable()
+    {
+        GameController.OnPlayerSpawned -= SetupHealthbar;
+        PlayerHealth.OnPlayerTakeDamage -= UpdateHealthbar;
     }
 }
