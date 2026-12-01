@@ -1,0 +1,4 @@
+[2026-10-20T08:25:16.677Z][INFO] Command-line: /Applications/Unity/Hub/Editor/6000.6.4f1/Unity.app/Contents/Helpers/PackageManager/Server/UnityPackageManager server -s 7324 --ipc-path /tmp/Unity-Upm-7324.sock -l 2 --log-file /Users/nicolas.lazar/Documents/GitHub/New-and-improved-rat-game/Logs/upm.log
+[2026-10-20T08:25:16.686Z][INFO] IPC server started (IPC path=/tmp/Unity-Upm-7324.sock).
+[2026-10-20T08:25:16.686Z][INFO] Hint: To connect to this UPM instance, launch Unity with the command-line parameter -upmIpcPath Upm-7324.
+[2026-10-20T08:25:26.405Z][INFO] Received shutdown request (SIGTERM), shutting down Unity Package Manager
