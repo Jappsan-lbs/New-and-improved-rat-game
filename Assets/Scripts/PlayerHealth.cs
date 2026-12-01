@@ -9,6 +9,7 @@ public class PlayerHealth : MonoBehaviour
     public int currentHealth {get; private set;}
     public int maxHealth {get; private set;}
     public static Action<int> OnPlayerTakeDamage;
+    public static Action OnPlayerDie;
 
     void Awake()
     {
@@ -22,6 +23,7 @@ public class PlayerHealth : MonoBehaviour
         OnPlayerTakeDamage?.Invoke(currentHealth);
         if (currentHealth <= 0)
         {
+            OnPlayerDie.Invoke();
             Destroy(gameObject);
         }
     }
