@@ -23,7 +23,7 @@ public class PlayerHealth : MonoBehaviour
         OnPlayerTakeDamage?.Invoke(currentHealth);
         if (currentHealth <= 0)
         {
-            OnPlayerDie.Invoke();
+            OnPlayerDie?.Invoke();
             Destroy(gameObject);
         }
     }
