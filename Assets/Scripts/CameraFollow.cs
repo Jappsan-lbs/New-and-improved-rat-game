@@ -1,37 +1,19 @@
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
 
-public class Camera : MonoBehaviour
+public class CameraFollow : MonoBehaviour
 {
-    [SerializeField] private Vector3 offset = new Vector3(0, 5, -10);
-    [SerializeField] private float smoothSpeed = 8f;
+    [SerializeField] private Vector3 offset;
+    [SerializeField] private float damping;
 
-    private Transform target;
+    public Transform target; 
 
-    private void OnEnable()
+    private Vector3 vel = Vector3.zero;
+    private void FixedUpdate()
     {
-        GameController.OnPlayerSpawned += SetTarget;
-    }
-
-    private void OnDisable()
-    {
-        GameController.OnPlayerSpawned -= SetTarget;
-    }
-
-    private void SetTarget(GameObject player)
-    {
-        if (player != null)
-        {
-            target = player.transform;
-
-            transform.position = target.position + offset;
-        }
-    }
-
-    private void LateUpdate()
-    {
-        if (target == null) return;
-
-        Vector3 desiredPosition = target.position + offset;
-        transform.position = Vector3.Lerp(transform.position, desiredPosition, smoothSpeed * Time.deltaTime);
+        Vector3 targetPosition = target.position + offset;
+        targetPosition.z = transform.position.z;
+        transform.position = Vector3.SmoothDamp(transform.position, targetPosition, ref vel, damping);
     }
 }
